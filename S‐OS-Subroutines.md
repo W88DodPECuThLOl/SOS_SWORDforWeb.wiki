@@ -338,4 +338,114 @@ AFレジスタ
 下位4ビットが10～15の値のとき、'A'～'F'のS-OS用アスキーコードに変換する。
 
 ***
-@todo 続き...かく
+# #HEX(0x1FB8)
+@todo 書くこと
+# #2HEX(0x1FB5)
+@todo 書くこと
+# #2HEX(0x1FB5)
+@todo 書くこと
+# #HLHEX(0x1FB2)
+@todo 書くこと
+# #WOPEN(0x1FAF)
+@todo 書くこと
+# #WRD(0x1FAC)
+@todo 書くこと
+# #FCB(0x1FA9)
+@todo 書くこと
+# #RDD(0x1FA6)
+@todo 書くこと
+# #FILE(0x1FA3)
+@todo 書くこと
+# #FSAME(0x1FA0)
+@todo 書くこと
+# #FRRNT(0x1F9D)
+@todo 書くこと
+# #POKE(0x1F9A)
+@todo 書くこと
+# #POKE@(0x1F97)
+@todo 書くこと
+# #PEEK(0x1F94)
+@todo 書くこと
+# #PEEK@(0x1F91)
+@todo 書くこと
+# #MON(0x1F8E)
+@todo 書くこと
+# #`[`HL`]`(0x1F81)
+@todo 書くこと
+# #GETPC(0x1F80)
+@todo 書くこと
+# #DRDSB(0x2000)
+@todo 書くこと
+# #DWTSB(0x2003)
+@todo 書くこと
+# #DIR(0x2006)
+@todo 書くこと
+# #ROPEN(0x2009)
+@todo 書くこと
+# #SET(0x200C)
+@todo 書くこと
+# #RESET(0x200F)
+@todo 書くこと
+# #NAME(0x2012)
+@todo 書くこと
+# #KILL(0x2015)
+@todo 書くこと
+# #CSR(0x2018)
+@todo 書くこと
+# #CSR(0x2018)
+@todo 書くこと
+# #SCRN(0x201B)
+@todo 書くこと
+# #LOC(0x201E)
+@todo 書くこと
+# #FLGET(0x2021)
+@todo 書くこと
+# #RDVSW(0x2024)
+@todo 書くこと
+# #SDVSW(0x2027)
+@todo 書くこと
+# #INP(0x202A)
+@todo 書くこと
+# #OUT(0x202D) 
+@todo 書くこと
+# #WIDCH(0x2030)
+@todo 書くこと
+
+***
+# #ERROR(0x2033)
+AレジスタにS-OS用エラーコードを設定して呼び出すと、対応したエラーメッセージを出力する。  
+ベル（ビープ）音も鳴らす。
+
+| S-OS用エラーコード | エラーメッセージ |
+|---|---|
+| 0 | ※1 ※2 |
+| 1 | Device I/O Error |
+| 2 | Device Offline |
+| 3 | Bad File Descripter |
+| 4 | Write Protected |
+| 5 | Bad Record |
+| 6 | Bad File Mode |
+| 7 | Bad Allocation Table |
+| 8 | File not Found |
+| 9 | Device Full |
+| 10 | File Already Exists |
+| 11 | Reserved Feature |
+| 12 | File not Open |
+| 13 | Syntax Error |
+| 14 | Bad Data |
+
+※1 エラーコード0は、Error $00と出力される。（オリジナル）  
+※2 エラーコード0は、何も出力されない。（変身セット）  
+※上記以外のエラーコードは、下記のように16進数2桁で出力される。
+> Error $xx
+
+## レジスタ破壊
+AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
+
+## 詳細説明
+出力メッセージ後、行頭にカーソルが無ければ改行される。  
+変身セット適応後は、エラーコード0で何も出力しないようになる。  
+バッチ処理中であれば、バッチ処理が中断される。（変身セット）
+
+***
+
