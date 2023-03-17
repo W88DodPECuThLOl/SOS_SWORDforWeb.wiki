@@ -3,8 +3,8 @@ S-OSのコールドスタート。
 
 ## 詳細説明
 初期設定後メッセージを出力。  
-その後、S-OS用ワークエリア#USR(0x1FFD)に格納されているアドレスにジャンプする。  
-S-OS用ワークエリア#USR(0x1FFD)には初期値として[#HOT(0x1FFA)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#hot0x1ffa)のアドレスが格納されている。
+その後、S-OS用ワークエリア#USR(0x1FFD,2バイト)に格納されているアドレスにジャンプする。  
+S-OS用ワークエリア#USR(0x1FFD,2バイト)には初期値として[#HOT(0x1FFA)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#hot0x1ffa)のアドレスが格納されている。
 
 ***
 
@@ -211,13 +211,13 @@ AFレジスタ
 * [#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)
 * [#PRINTS(0x1FF1)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prints0x1ff1)
 * [#LTNL(0x1FEE)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#ltnl0x1fee)
-* #NL(0x1FEB)
-* #MSG(0x1FE8)
-* #MSX(0x1FE5)
-* #MPRINT(0x1FE2)
-* #TAB(0x1FDF)
-* #PRTHX(0x1FC1)
-* #PRTHL(0x1FC1)
+* [#NL(0x1FEB)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#nl0x1feb)
+* [#MSG(0x1FE8)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#msg0x1fe8)
+* [#MSX(0x1FE5)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#msx0x1fe5)
+* [#MPRINT(0x1FE2)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#mprint0x1fe2)
+* [#TAB(0x1FDF)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#tab0x1fdf)
+* [#PRTHX(0x1FC1)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prthx0x1fc1)
+* [#PRTHL(0x1FBE)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prthl0x1fbe)
 
 ## レジスタ破壊
 なし
@@ -233,13 +233,13 @@ S-OS用ワークエリア#LPSW(0x1F7C,1バイト)に1が設定される。
 * [#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)
 * [#PRINTS(0x1FF1)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prints0x1ff1)
 * [#LTNL(0x1FEE)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#ltnl0x1fee)
-* #NL(0x1FEB)
-* #MSG(0x1FE8)
-* #MSX(0x1FE5)
-* #MPRINT(0x1FE2)
-* #TAB(0x1FDF)
-* #PRTHX(0x1FC1)
-* #PRTHL(0x1FC1)
+* [#NL(0x1FEB)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#nl0x1feb)
+* [#MSG(0x1FE8)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#msg0x1fe8)
+* [#MSX(0x1FE5)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#msx0x1fe5)
+* [#MPRINT(0x1FE2)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#mprint0x1fe2)
+* [#TAB(0x1FDF)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#tab0x1fdf)
+* [#PRTHX(0x1FC1)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prthx0x1fc1)
+* [#PRTHL(0x1FBE)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prthl0x1fbe)
 
 ## レジスタ破壊
 なし
@@ -383,7 +383,7 @@ DEレジスタの示すアドレスから2バイトの内容を、2桁の16進�
 AFレジスタ、DEレジスタ
 
 ## 詳細説明
-内部の実装は、#HEX(0x1FB8)を呼び出して変換をしている。  
+内部の実装は、[#HEX(0x1FB8)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#hex0x1fb8)を呼び出して変換をしている。  
 変換できるS-OS用アスキーコードは'0'～'9'と'A'～'F'。  
 小文字の'a'～'f'は不適。  
 変換できなかった場合は、S-OS用エラーコードは設定されず、キャリフラグのみがセットされる。
@@ -403,7 +403,7 @@ DEレジスタの示すアドレスから4バイトの内容を、4桁の16進�
 AFレジスタ、DEレジスタ、HLレジスタ
 
 ## 詳細説明
-内部の実装は、#2HEX(0x1FB5)を呼び出して変換をしている。  
+内部の実装は、[#2HEX(0x1FB5)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#2hex0x1fb5)を呼び出して変換をしている。  
 変換できるS-OS用アスキーコードは'0'～'9'と'A'～'F'。  
 小文字の'a'～'f'は不適。  
 変換できなかった場合は、S-OS用エラーコードは設定されず、キャリフラグのみがセットされる。
@@ -431,7 +431,7 @@ S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファ�
 * 既存ファイルならFAT情報からファイルを削除  
   ※FAT情報からの削除で、ディスクからは消えていないことに注意
 * 新規ファイルなら開始レコードを検索
-  見つからなかったら、Device Fullのエラー
+  見つからなかったら、S-OS用エラーコード9(Device Full)のエラー
 
 エラーが発生した場合は、キャリフラグがセットされ、AレジスタにS-OS用エラーコードが設定される。
 
@@ -455,11 +455,11 @@ S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファ�
 AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 
 ## 詳細説明
-#WOPEN(0x1FAF)でオープンされたファイルに、データを書き込む。  
+[#WOPEN(0x1FAF)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#wopen0x1faf)でオープンされたファイルに、データを書き込む。  
 S-OS用ワークエリア#DTADRS(0x1F70,2バイト)、#SIZE(0x1F72,2バイト)、#EXADR(0x1F6E,2バイト)に従って書き込む。
 ※ファイル属性は、S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファの0バイト目
 
-先に#WOPEN(0x1FAF)でファイルをオープンしていないとS-OS用エラーコード12(File not Open)のエラーとなる。  
+先に[#WOPEN(0x1FAF)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#wopen0x1faf)でファイルをオープンしていないとS-OS用エラーコード12(File not Open)のエラーとなる。  
 
 ### 処理の流れ
 1. デバイス名チェック  
@@ -488,7 +488,7 @@ AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 ### 処理の流れ
 1. クローズ処理
 1. デバイス名チェック  
-   * テープデバイスなら#TRDVSW(0x25B4)後、RDI(0x2900)へ処理を移す
+   * テープデバイスなら#TRDVSW(0x25B4)後、#RDI(0x2900)へ処理を移す
 1. キー入力チェック
    * ﾌﾞﾚｲｸｷｰが押されると(#DIRNO)をクリアする。  
    * ﾘﾀｰﾝｷｰが押されるとｷｬﾘﾌﾗｸﾞを立ててﾘﾀｰﾝする。
@@ -504,17 +504,17 @@ AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 
 ## 詳細説明
-#ROPEN(0x2009)でオープンされたファイルからデータを読み込む。  
+[#ROPEN(0x2009)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#ropen0x2009)でオープンされたファイルからデータを読み込む。  
 S-OS用ワークエリア#DTADRS(0x1F70,2バイト)、#SIZE(0x1F72,2バイト)に従って読み込む。  
 
-先に#ROPEN(0x2009)でファイルをオープンしていないとS-OS用エラーコード12(File not Open)のエラーとなる。  
+先に[#ROPEN(0x2009)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#ropen0x2009)でファイルをオープンしていないとS-OS用エラーコード12(File not Open)のエラーとなる。  
 
 ### 処理の流れ
 1. デバイス名チェック  
    * テープデバイスなら#TRDD(0x290C)へジャンプ
 1. ワーククリア
    * S-OS用ワークエリア#DIRNO(0x1F67,1バイト)を0クリア
-   * RETPOI(0x2418,1バイト)を0クリア - 不明
+   * #RETPOI(0x2418,1バイト)を0クリア - 不明
 1. ファイルオープンチェック  
    * オープンされていないなら、S-OS用エラーコード12(File not Open)のエラー
 1. クローズ処理
@@ -577,22 +577,32 @@ AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 ## 詳細説明
 Aレジスタに比較するファイルのファイル属性を設定、DEレジスタに比較するファイル（ファイル名13バイト、拡張子3バイト）の先頭アドレスを設定して呼び出す。
 
-ファイル属性比較し不一致の場合、終了する。
+ファイル属性を比較し不一致の場合、終了する。
 
-比較するファイル名の最初の１バイトの値が0x20以下であった場合、一致とし終了する。  
+比較するファイル名の最初の１バイトの値が0x20以下であった場合、一致とみなし終了する。  
 ファイル名、拡張子内の0x2E(ピリオド'.')は、0x20として比較を行う。  
 ファイル名および拡張子が全て一致していたら、一致とし終了する。  
 
 ### 結果
 
 一致の場合は、Zフラグをセットし、Aレジスタに0を設定する。  
-不一致の場合は、Zフラグをリセットし、AレジスタにS-OS用エラーコード0x8(File not Found)を設定する。
+不一致の場合は、Zフラグをリセットし、AレジスタにS-OS用エラーコード8(File not Found)を設定する。
 
 ### ファイル属性の一致条件
 
 S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファのファイル属性と、Aレジスタに設定されているファイル属性の両方を値0x87でANDを取り、同じであれば一致とみなす。  
 ※0x87は、ディレクトリ属性、バイナリファイル属性、アスキーファイル属性、BASICファイル属性をORしたもの。
 
+### ファイル属性について
+ファイル属性は、ビットフィールドとなっている。
+| 属性(bitフィールド) | 説明 |
+|---|---|
+| 0ビット目(LSB)<br> ～ 2ビット目 | 1: バイナリファイル<br>2: BASICファイル<br>4: アスキーファイル |
+| 3ビット目 | 予約(未使用) |
+| 4ビット目 | 隠しファイルフラグ |
+| 5ビット目 | ベリファイフラグ |
+| 6ビット目 | ライトプロテクトフラグ |
+| 7ビット目(MSB) | ディレクトリ |
 ***
 
 # #FPRNT(0x1F9D)
@@ -603,13 +613,13 @@ S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファ�
 AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 
 ## 詳細説明
-１文字の出力に、#PRINT(0x1FF4)が使用されている。  
+１文字の出力に、[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)が使用されている。  
 ファイル名は、ファイル名13バイトと拡張子3バイトで構成されている。  
 ファイル名内に、0x20未満の値があった場合は、0x20（空白）として出力される。  
 ファイル名13バイト内に0x2E(ピリオド'.')があった場合は、0x20（空白）として出力される。  
 ファイル名13バイトと拡張子3バイトの間に、0x2E(ピリオド'.')を出力する。  
 
-ファイル名の出力が終わったあとに、#PAUSE(0x1FC7)を呼び出し、一時停止の処理を行っている。
+ファイル名の出力が終わったあとに、[#PAUSE(0x1FC7)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#pause0x1fc7)を呼び出し、一時停止の処理を行っている。
 
 ***
 
@@ -716,7 +726,7 @@ X1版の場合は、I/Oポートの0x4000からS-OS用特殊ワークエリア�
 
 ***
 
-# #`[`HL`]`(0x1F81)
+# #\[HL\](0x1F81)
 擬次的な相対呼び出し。
 
 ## レジスタ破壊
@@ -817,7 +827,7 @@ S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファ�
 | 11 | Reserved Feature |
 
 ## 備考
-ファイル属性の6ビット目が書き込み禁止フラグ。
+ファイル属性の6ビット目が書き込み禁止のライトプロテクトフラグ。
 
 ***
 
@@ -843,7 +853,7 @@ S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファ�
 | 11 | Reserved Feature |
 
 ## 備考
-ファイル属性の6ビット目が書き込み禁止フラグ。
+ファイル属性の6ビット目が書き込み禁止のライトプロテクトフラグ。
 
 ***
 
