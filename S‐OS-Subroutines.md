@@ -3,8 +3,8 @@ S-OSのコールドスタート。
 
 ## 詳細説明
 初期設定後メッセージを出力。  
-その後、ワークエリアUSR(0x1FFD)に格納されているアドレスにジャンプする。  
-ワークエリアUSR(0x1FFD)には初期値として#HOT(0x1FFA)のアドレスが格納されている。
+その後、S-OS用ワークエリア#USR(0x1FFD)に格納されているアドレスにジャンプする。  
+S-OS用ワークエリア#USR(0x1FFD)には初期値として[#HOT(0x1FFA)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#hot0x1ffa)のアドレスが格納されている。
 
 ***
 
@@ -18,7 +18,7 @@ S-OSのモニタが起動する。
 ***
 
 # #VER(0x1FF7)
-HレジスタにS-OSの機種を表す値が設定される。
+HレジスタにS-OSの機種を表す値が設定される。  
 LレジスタにS-OSのバージョンが設定される。  
 
 ## レジスタ破壊
@@ -41,6 +41,7 @@ Hレジスタの上位4ビットが機種の系列で、下位４ビットは系
 | 0x20 | X1 |
 | 0x21 | X1turbo (Oh!MZ掲載版) |
 | 0x22 | X1turbo (高速版) |
+| 0x28 | Web版 |
 | 0x30 | PC-8801 (ROM版) |
 | 0x31 | PC-8001 |
 | 0x32 | PC-8801 (オールRAM版) |
@@ -61,7 +62,7 @@ Hレジスタの上位4ビットが機種の系列で、下位４ビットは系
 
 S-OS"SWORD"の場合、Lレジスタは0x20の値となる。
 
-| 値 | S-OSのバージョン |
+| Lレジスタの値 | S-OSのバージョン |
 |----|-----|
 | 0x10 | S-OS"MACE" ※1 |
 | 0x20 | S-OS"SWORD" |
@@ -104,7 +105,7 @@ S-OS用アスキーコードでの空白文字(0x20)を、１文字出力する�
 Fレジスタ
 
 ## 詳細説明
-内部では、Aレジスタに0x20を設定し#PRINT(0x1FF4)が呼び出されている。  
+内部では、Aレジスタに0x20を設定し[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)が呼び出されている。  
 S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が1加算される。
 
 ***
@@ -116,7 +117,7 @@ S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が1加算される。
 なし
 
 ## 詳細説明
-内部では、AレジスタにS-OS用アスキーコードの改行コード(0x0D)を設定し#PRINT(0x1FF4)が呼び出されている。  
+内部では、AレジスタにS-OS用アスキーコードの改行コード(0x0D)を設定し[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)が呼び出されている。  
 S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が0クリアされる。
 
 ***
@@ -129,7 +130,7 @@ S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が0クリアされる。
 
 ## 詳細説明
 S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が0でなければ、改行する。  
-改行は、AレジスタにS-OS用アスキーコードの改行コード(0x0D)を設定し#PRINT(0x1FF4)を呼び出して行われる。  
+改行は、AレジスタにS-OS用アスキーコードの改行コード(0x0D)を設定し[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出して行われる。  
 S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)は、0になる。
 
 ***
@@ -141,7 +142,7 @@ DEレジスタの示すアドレスから0x0DがあるまでS-OS用のアスキ�
 Fレジスタ
 
 ## 詳細説明
-内部では、１文字の出力に#PRINT(0x1FF4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
+内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
 
 ## 備考
 0x0Dの前まで出力され、0x0D自体は出力されない。
@@ -155,7 +156,7 @@ DEレジスタの示すアドレスから0x00があるまでS-OS用のアスキ�
 Fレジスタ
 
 ## 詳細説明
-内部では、１文字の出力に#PRINT(0x1FF4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
+内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
 
 ## 備考
 0x00の前まで出力され、0x00自体は出力されない。
@@ -169,7 +170,7 @@ Fレジスタ
 AFレジスタ、DEレジスタ
 
 ## 詳細説明
-内部では、１文字の出力に#PRINT(0x1FF4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
+内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
 
 ## 使用例
 > CALL #MPRINT  
@@ -186,9 +187,9 @@ AFレジスタ
 
 ## 詳細説明
 正確には、Bレジスタの値がS-OS用ワークエリア#PRCNT(0x1F7A,2バイト)より大きい場合、
-その差だけ空白を出力する。
+その差だけ空白を出力する。  
 Bレジスタの値がS-OS用ワークエリア#PRCNT(0x1F7A,2バイト)以下の場合、何もしない。  
-空白の出力は、#PRINTS(0x1FF1)を使用する。
+空白の出力は、[#PRINTS(0x1FF1)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prints0x1ff1)を使用する。
 
 ***
 
@@ -207,9 +208,9 @@ AFレジスタ
 
 # #LPTON(0x1FD9)
 下記の出力をプリンタにも行うかどうかのフラグをセットする。
-* #PRINT(0x1FF4)
-* #PRINTS(0x1FF1)
-* #LTNL(0x1FEE)
+* [#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)
+* [#PRINTS(0x1FF1)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prints0x1ff1)
+* [#LTNL(0x1FEE)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#ltnl0x1fee)
 * #NL(0x1FEB)
 * #MSG(0x1FE8)
 * #MSX(0x1FE5)
@@ -229,9 +230,9 @@ S-OS用ワークエリア#LPSW(0x1F7C,1バイト)に1が設定される。
 # #LPTOF(0x1FD6)
 
 下記の出力をプリンタにも行うかどうかのフラグをクリアする。
-* #PRINT(0x1FF4)
-* #PRINTS(0x1FF1)
-* #LTNL(0x1FEE)
+* [#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)
+* [#PRINTS(0x1FF1)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prints0x1ff1)
+* [#LTNL(0x1FEE)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#ltnl0x1fee)
 * #NL(0x1FEB)
 * #MSG(0x1FE8)
 * #MSX(0x1FE5)
@@ -257,23 +258,24 @@ AFレジスタ
 ## 詳細説明
 DEレジスタにキー入力バッファの先頭アドレスを入れて呼び出す。  
 １行入力し、入力された文字列をS-OS用アスキーコードの文字列としてキー入力バッファに格納する。  
-文字列の終端は0となる。  
+文字列の終端は0x00となる。  
 １行入力中に、入力が停止された場合、キー入力バッファ先頭から0x1B、0x00が格納される。  
 X1版、PC8001/PC8801(オールRAM)版では、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が0にクリアされている。  
-１行で入力可能な文字数は、機種により違う。
+１行で入力可能な文字数は、機種により異なる。
 
-| 機種 | 文字数 |
+| 機種 | 入力可能な文字数 |
 |------|-------|
 | Web版 | 160文字 |
 | PC6001mkⅡ/PC6601/SR用 | 80文字 |
 | PC8001/PC8801(オールRAM版) | 255文字 |
+
 ※他は不明
 
 ***
 
 # #GETKY(0x1FD0)
 １文字入力し、入力された文字をS-OS用アスキーコードでAレジスタに設定する。  
-入力が無ければ、Aレジスタに0を設定する。
+入力が無ければ、Aレジスタに0x00を設定する。
 
 ## レジスタ破壊
 AFレジスタ
@@ -298,14 +300,14 @@ AFレジスタ
 AFレジスタ
 
 ## 詳細説明
-内部では、#GETKY(0x1FD0)を呼び出し、入力されていない場合（Aレジスタが0）ループしている。
+内部では、[#GETKY(0x1FD0)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#getky0x1fd0)を呼び出し、入力されていない場合（Aレジスタが0）ループしている。
 
 ***
 
 # #PAUSE(0x1FC7)
 S-OSのスペースキーに相当するものが押されると、何かキー入力されるまで処理を一時停止する。  
 一時停止中に、S-OSのブレイクキーに相当するものが押されると、指定されたアドレスへジャンプする。  
-ジャンプするアドレスは、呼び出し元の次のアドレスから２バイトの内容。
+ジャンプするアドレスは、呼び出し元の次のアドレスから２バイトの値。
 
 > CALL #PAUSE  
   DW BRKJOB ; 一時停止中に、S-OSのブレイクキーに相当するものが押された時の飛び先
@@ -330,8 +332,8 @@ Aレジスタの内容を16進数2桁で出力する。
 AFレジスタ
 
 ## 詳細説明
-変換は、#ASC(0x1FBB)で行われている。  
-文字の出力は、#PRINT(0x1FF4)で行われる。  
+S-OS用アスキーコードへの変換は、[#ASC(0x1FBB)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#asc0x1fbb)で行われている。  
+文字の出力は、[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)で行われる。  
 'A'～'F'は大文字で出力される。  
 S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が2加算される。
 
@@ -343,7 +345,7 @@ HLレジスタの内容を16進数4桁で出力する。
 AFレジスタ
 
 ## 詳細説明
-#PRTHL(0x1FBE)を2回呼び出し、実装している。  
+[#PRTHL(0x1FBE)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prthx0x1fc1)を2回呼び出し、実装している。  
 'A'～'F'は大文字で出力される。  
 S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が4加算される。
 
