@@ -345,7 +345,7 @@ HLレジスタの内容を16進数4桁で出力する。
 AFレジスタ
 
 ## 詳細説明
-[#PRTHL(0x1FBE)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prthx0x1fc1)を2回呼び出し、実装している。  
+[#PRTHX(0x1FC1)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#prthx0x1fc1)を2回呼び出し、実装している。  
 'A'～'F'は大文字で出力される。  
 S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が4加算される。
 
