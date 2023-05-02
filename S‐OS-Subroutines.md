@@ -427,9 +427,9 @@ S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示される[インフォ�
 デバイスは、S-OS用ワークエリア#DSK(0x1F5D,1バイト)を参照する。  
 
 テープデバイス('T','S','Q')の場合は、#WRIが呼び出され処理される。  
-デバイス名チェック後、FATを読み込み、ファイルの存在をチェックする。  
-* 既存ファイルならFAT情報からファイルを削除  
-  ※FAT情報からの削除で、ディスクからは消えていないことに注意
+デバイス名チェック後、[FAT](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を読み込み、ファイルの存在をチェックする。  
+* 既存ファイルなら[FAT情報](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)からファイルを削除  
+  ※[FAT情報](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)からの削除で、ディスクからは消えていないことに注意
 * 新規ファイルなら開始レコードを検索
   見つからなかったら、S-OS用エラーコード9(Device Full)のエラー
 
@@ -440,8 +440,8 @@ S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示される[インフォ�
 1. デバイス名チェック  
    * テープデバイスなら#WRIへジャンプ
 1. ディスクチェック
-1. FAT読み込み、ファイル検索  
-   * 既存ファイルならFAT情報からファイルを削除
+1. [FAT](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)読み込み、ファイル検索  
+   * 既存ファイルなら[FAT情報](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)からファイルを削除
    * 新規ファイルなら開始レコードを検索
 1. FAT位置、ディレクトリエントリ位置などをワークへ退避
 1. オープン処理
@@ -493,7 +493,7 @@ AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 1. キー入力チェック
    * ﾌﾞﾚｲｸｷｰが押されると(#DIRNO)をクリアする。  
    * ﾘﾀｰﾝｷｰが押されるとｷｬﾘﾌﾗｸﾞを立ててﾘﾀｰﾝする。
-1. ファイルが見つかるまで、FAT読み込み、ファイル検索
+1. ファイルが見つかるまで、[FAT](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)読み込み、ファイル検索
    * 見つからなかったら、S-OS用エラーコード8(File not Found)のエラー
 
 ***
@@ -520,7 +520,7 @@ S-OS用ワークエリア#DTADRS(0x1F70,2バイト)、#SIZE(0x1F72,2バイト)�
    * オープンされていないなら、S-OS用エラーコード12(File not Open)のエラー
 1. クローズ処理
 1. ディスクチェック
-1. FAT読み込み、ファイル検索  
+1. [FAT](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)読み込み、ファイル検索  
 1. ディスク読み込み処理#DLOAD(0x25E3)へ
 
 ***
@@ -759,7 +759,7 @@ HLレジスタ
 DEレジスタが示すレコード番号からAレジスタが示すレコード数だけHLレジスタが示すアドレスに読み込む。  
 S-OS用ワークエリア#DSK(0x1F5D,1バイト)にデバイス名を設定して呼び出す。  
 
-使用例）FATバッファにFATを読み込む
+使用例）FATバッファに[FAT](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)を読み込む
 > LD   DE,(#FATPOS)  ; レコード番号 FATのレコード番号  
   LD   HL,(#FATBF)   ; 読み込み先   FATバッファのアドレス  
   LD   A,1           ; 読み込むレコード数 1個  
@@ -868,7 +868,7 @@ Bin  A:test8255     .bin:3000:304A:3000
 1. デバイス名チェック  
    * テープデバイスなら#TDIRへジャンプ
 1. ディスクチェック
-1. FAT読み込み、空き容量取得
+1. [FAT](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)読み込み、空き容量取得
 1. 空き容量を出力
 1. 属性、デバイス名、ファイル名、拡張子、読み込み開始アドレス、読み込み終了アドレス、実行アドレスを出力
 
@@ -891,7 +891,7 @@ AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
    * オープンされていないなら、S-OS用エラーコード12(File not Open)のエラー
 1. クローズ処理
 1. ディスクチェック
-1. FAT読み込み
+1. [FAT](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/FAT%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)読み込み
 1. #DLOADを呼び出し、ファイルを読み込む
 
 ***
