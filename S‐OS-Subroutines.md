@@ -423,7 +423,7 @@ DEレジスタは、3バイト目で変換に失敗した場合は、DE+3の値�
 AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 
 ## 詳細説明
-S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファの内容で、ファイルを書き込みモードでオープンする。  
+S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示される[インフォメーションブロック(IB)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/%E3%82%A4%E3%83%B3%E3%83%95%E3%82%A9%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF(IB))の内容で、ファイルを書き込みモードでオープンする。  
 デバイスは、S-OS用ワークエリア#DSK(0x1F5D,1バイト)を参照する。  
 
 テープデバイス('T','S','Q')の場合は、#WRIが呼び出され処理される。  
@@ -456,8 +456,9 @@ AFレジスタ、BCレジスタ、DEレジスタ、HLレジスタ
 
 ## 詳細説明
 [#WOPEN(0x1FAF)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#wopen0x1faf)でオープンされたファイルに、データを書き込む。  
-S-OS用ワークエリア#DTADRS(0x1F70,2バイト)、#SIZE(0x1F72,2バイト)、#EXADR(0x1F6E,2バイト)に従って書き込む。
-※ファイル属性は、S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファの0バイト目
+S-OS用ワークエリア#DTADRS(0x1F70,2バイト)、#SIZE(0x1F72,2バイト)、#EXADR(0x1F6E,2バイト)に従って書き込む。  
+※[ファイル属性](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/%E3%82%A4%E3%83%B3%E3%83%95%E3%82%A9%E3%83%A1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF(IB)#%E5%B1%9E%E6%80%A7%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%83%A2%E3%83%BC%E3%83%89)
+は、S-OS用ワークエリア#IBFAD(0x1F74,2バイト)で示されるIBバッファの0バイト目
 
 先に[#WOPEN(0x1FAF)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#wopen0x1faf)でファイルをオープンしていないとS-OS用エラーコード12(File not Open)のエラーとなる。  
 
