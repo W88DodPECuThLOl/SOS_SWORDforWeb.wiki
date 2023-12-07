@@ -126,6 +126,18 @@ S-OS用ワークエリア#LPSW(0x1F7C,1バイト)が、0以外の値の場合、
 
 ※制御コード0x1B BRK、制御コード0x00 nulは、出力されない。
 
+## 備考
+
+S-OS用アスキーコード表の0x20～0xFF  
+![sosfnt_x1](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/assets/48146054/9538f99b-d8b0-43ff-87ab-ec56a553fe5d)  
+※0x5CはX1版は円マーク、他は「\」  
+※0x20はスペース。空欄は未定義なもの（……だと思う）  
+※未定義部分は機種ごとに文字が割り当てられている  
+※0x7Dは、Oh!MZの紙面では、0x7Bと同じ四角の塗りつぶし。なのだけど、網掛けの四角？（todo）
+
+
+
+
 ***
 
 # #PRINTS(0x1FF1)
