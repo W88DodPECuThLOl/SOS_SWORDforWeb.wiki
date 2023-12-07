@@ -110,8 +110,8 @@ Aレジスタの値をアスキーコードとみなして１文字出力する�
 Aレジスタの値をS-OS用アスキーコードとみなして、１文字出力する。  
 Aレジスタの値が、制御コード以外で0x20未満の場合、出力されない。  
 
-Aレジスタの値が、S-OS用アスキーコードの改行コード(0x0D)であった場合、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が0クリアされる。  
-それ以外の場合は、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が1加算される。
+Aレジスタの値が、S-OS用アスキーコードの改行コード(0x0D)であった場合、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されているメモリが0クリアされる。  
+それ以外の場合は、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されているメモリが1加算される。
 
 S-OS用ワークエリア#LPSW(0x1F7C,1バイト)が、0以外の値の場合、プリンタにも出力される。
 
@@ -129,50 +129,65 @@ S-OS用ワークエリア#LPSW(0x1F7C,1バイト)が、0以外の値の場合、
 ***
 
 # #PRINTS(0x1FF1)
-S-OS用アスキーコードでの空白文字(0x20)を、１文字出力する。
+空白文字を１文字出力する。
 
-## レジスタ破壊
-Fレジスタ
+|  |  |
+|---|---|
+| ルーチン名 | #PRINTS |
+| アドレス | 0x1FF1 |
+| レジスタ破壊 | F |
 
 ## 詳細説明
+S-OS用アスキーコードでの空白文字(0x20)を、１文字出力する。  
 内部では、Aレジスタに0x20を設定し[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)が呼び出されている。  
-S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が1加算される。
+S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されるメモリが1加算される。  
 
 ***
 
 # #LTNL(0x1FEE)
 改行する。
 
-## レジスタ破壊
-なし
+|  |  |
+|---|---|
+| ルーチン名 | #LTNL |
+| アドレス | 0x1FEE |
+| レジスタ破壊 |  |
 
 ## 詳細説明
+改行する。  
 内部では、AレジスタにS-OS用アスキーコードの改行コード(0x0D)を設定し[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)が呼び出されている。  
-S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が0クリアされる。
+S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されるメモリが0クリアされる。
 
 ***
 
 # #NL(0x1FEB)
 カーソルが行の先頭でなければ、改行する。
 
-## レジスタ破壊
-なし
+|  |  |
+|---|---|
+| ルーチン名 | #NL |
+| アドレス | 0x1FEB |
+| レジスタ破壊 |  |
 
 ## 詳細説明
-S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)が0でなければ、改行する。  
-改行は、AレジスタにS-OS用アスキーコードの改行コード(0x0D)を設定し[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出して行われる。  
-S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)は、0になる。
+S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されるメモリが0でなければ、改行する。  
+改行は、AレジスタにS-OS用アスキーコードの改行コード(0x0D)を設定し[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出すことで行われている。  
+S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されるメモリは、0になる。
 
 ***
 
 # #MSG(0x1FE8)
 DEレジスタの示すアドレスから0x0DがあるまでS-OS用のアスキーコードとみなし、文字列を出力する。
 
-## レジスタ破壊
-Fレジスタ
+|  |  |
+|---|---|
+| ルーチン名 | #MSG |
+| アドレス | 0x1FE8 |
+| レジスタ破壊 | F |
 
 ## 詳細説明
-内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
+DEレジスタの示すアドレスから0x0DがあるまでS-OS用のアスキーコードとみなし、文字列を出力する。  
+内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されるメモリも変更される。
 
 ## 備考
 0x0Dの前まで出力され、0x0D自体は出力されない。
@@ -182,11 +197,15 @@ Fレジスタ
 # #MSX(0x1FE5)
 DEレジスタの示すアドレスから0x00があるまでS-OS用のアスキーコードとみなし、文字列を出力する。
 
-## レジスタ破壊
-Fレジスタ
+|  |  |
+|---|---|
+| ルーチン名 | #MSX |
+| アドレス | 0x1FE5 |
+| レジスタ破壊 | F |
 
 ## 詳細説明
-内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
+DEレジスタの示すアドレスから0x00があるまでS-OS用のアスキーコードとみなし、文字列を出力する。  
+内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されるメモリも変更される。
 
 ## 備考
 0x00の前まで出力され、0x00自体は出力されない。
@@ -196,11 +215,15 @@ Fレジスタ
 # #MPRINT(0x1FE2)
 呼び出し元の次のアドレスから0x00があるまでS-OS用のアスキーコードとみなし、文字列を出力する。
 
-## レジスタ破壊
-AFレジスタ、DEレジスタ
+|  |  |
+|---|---|
+| ルーチン名 | #MPRINT |
+| アドレス | 0x1FE2 |
+| レジスタ破壊 | AF, DE |
 
 ## 詳細説明
-内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)も変更される。
+呼び出し元の次のアドレスから0x00があるまでS-OS用のアスキーコードとみなし、文字列を出力する。  
+内部では、１文字の出力に[#PRINT(0x1FF4)](https://github.com/W88DodPECuThLOl/SOS_SWORDforWeb/wiki/S%E2%80%90OS-Subroutines#print0x1ff4)を呼び出しており、S-OS用ワークエリア#PRCNT(0x1F7A,2バイト)で示されるメモリも変更される。
 
 ## 使用例
 > CALL #MPRINT  
